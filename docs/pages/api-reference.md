@@ -136,9 +136,12 @@ overwrites recalculés et ouvre un débat « Estimation par redécoupage » par 
 ⚠️ Migration `20260627164000_topological_redistricting.sql` **non encore déployée en prod** (déploiement
 manuel admin requis).
 
-### `isocurve2d.ts` — 2D Math (cas 1)
-- `getIsocurve2DCase1Availability(...)`, `getIsocurve2DCase1Point(...)`
-- Types : `Isocurve2DAvailability`, `Isocurve2DCase1Point`
+### `isocurve2d.ts` — Maths 2D (les 3 paires d'empreintes)
+- `normalizeFootprint(...)`, `buildIsocurvePoint(...)`, `buildIsocurveLevels(...)`,
+  `buildIsocurveDomains(...)`, `isWithinDomains(...)`, `sampleIsocurve(...)`, `sampleTargetZone(...)`
+- Types : `NormalizedFootprint`, `IsocurvePoint`, `IsocurveLevel`, `IsocurveLevelKind`, `Domain`
+- Les axes viennent de la paire, pas de l'ordre des sélecteurs : `getIsocurveAxes(...)` dans
+  `explorerFootprints.ts`.
 
 ---
 
@@ -170,16 +173,17 @@ vit dans `src/hooks/gaiaContributions/`, par owner de domaine :
 
 ## Components (`src/components/`)
 
-19 composants. Les vues sont câblées sur `appView` dans `App.tsx`.
+Composants principaux (plus les dossiers `app/`, `explorer/`, `ui/`). Les vues sont câblées sur
+`appView` par `AppViewRouter`.
 
 | Composant | Rôle |
 |-----------|------|
-| `MapChart` | Carte D3-Geo (sélection / drill-down) |
-| `TreemapChart` | Treemap D3-Hierarchy (sous-mode `cartes`) |
-| `Benchmark1DChart` | Barres 1D (largeur ∝ population) |
-| `Isocurve2DChart` | Isocourbes 2D (cas 1) |
-| `ThreeDChart` | Vue 3D SVG du territoire sélectionné |
-| `ActiveRegion3DColumn` | Colonne 3D de la fractale active (sidebar) |
+| `MapChart` | Petite carte D3-Geo de repérage au-dessus du graphe (ne pilote rien) |
+| `Benchmark1DChart` | 1 empreinte : blocs 1D de largeur égale, traits vital / limite |
+| `Footprint2DChart` | 2 empreintes : carte d'isocourbes, les 3 paires |
+| `ThreeDChart` | 3 empreintes : vue 3D SVG |
+| `TerritoryBadge` | Rond numéroté couleur carte d'un sous-territoire (1D, 2D, 3D) |
+| `TreemapChart` | Treemap D3-Hierarchy — **non monté** dans l'app |
 | `ContributionPanel` | Export/import CSV représentant (responsable) |
 | `RepresentativePanel` | Overwrites + seuils vitaux (responsable) |
 | `AdminPanel` | Limites mondiales, modération débats, annuaire des représentants — plus de revue de contributions |
@@ -215,7 +219,7 @@ vit dans `src/hooks/gaiaContributions/`, par owner de domaine :
 | `THRESHOLDS.gaia` | `{ vital: 1.0, limite: 2.0 }` | Seuils Gaïa par défaut |
 
 ### `src/App.tsx`
-Composant racine unique (~1200 lignes), **sans librairie de routing**. Bascule l'écran sur
-`appView` (`explore | contribute | admin | representative | account | debate | create-debate | debates`)
-et l'explorateur sur `visualMode` (`cartes | 1d | 2d | 3d`) + `mapDisplayMode`
-(`geographic | treemap`).
+Coquille fine (~125 lignes), **sans librairie de routing**. Bascule l'écran sur
+`appView` (`explore | contribute | admin | representative | account | debate | create-debate | debates`).
+L'explorateur choisit son graphe sur le nombre d'empreintes choisies (`footprints`, 1 à 3 →
+`dimension` 1D / 2D / 3D, état dans `useExplorerState`).

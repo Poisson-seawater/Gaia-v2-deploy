@@ -8,9 +8,9 @@ La boucle en une phrase : L'interface interroge le référentiel géographique p
 
 | Action | Effet | Exemple |
 |--------|-------|---------|
-| Clic sur un territoire | Charge les sous-territoires enfants et effectue le calcul d'agrégation. | Clic sur "Europe" (L2) affiche "France+CH" (L3). |
+| Double-clic sur un territoire (dans le graphe) | Charge les sous-territoires enfants et effectue le calcul d'agrégation. Un simple clic le sélectionne. | Clic sur "Europe" (L2) affiche "France+CH" (L3). |
 | Bascule d'année | Met à jour les calculs de [KGI & Indicateurs](#/kgi-et-indicateurs) avec les données de l'année sélectionnée. | Passer de 1993 à 2023. |
-| Zoom arrière (Breadcrumb) | Remonte dans la [Hiérarchie fractale](#/hierarchie-fractale) vers les territoires parents. | Retourner au niveau mondial. |
+| Bouton `Retour` / `Réinitialiser la vue` | Remonte d'un niveau dans la [Hiérarchie fractale](#/hierarchie-fractale), ou revient à la racine. | Retourner au niveau mondial. |
 
 ## Variables et options
 

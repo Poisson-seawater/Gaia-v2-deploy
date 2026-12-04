@@ -28,10 +28,10 @@ A web application to **visualize resource consumption** (Gaïa index, energy, ca
 ## Features
 
 - **Fractal territory hierarchy** — 9-level drill-down from Mother Earth (L1) to neighbourhood "Proches" (L9)
-- **Interactive D3-Geo map** — click to select, double-click to drill down, breadcrumb navigation
+- **Fractal navigation** — click a territory in the chart to select it, double-click to drill down, « Retour » to step out; a D3-Geo locator map shows where you are
 - **3 footprint types** — Gaïa (Vital ratio), Énergétique (kWh/pp/year), Carbone (tCO₂/pp/year)
 - **4 need categories** — Housing, Mobility, Food, Purchases
-- **Visualization modes** — geographic Map + Treemap, 1D Benchmark (population-width bars), 2D Isocurves (case 1), 3D, and a sidebar 3D column
+- **Visualizations** — the number of chosen footprints picks the chart: 1 → 1D Benchmark, 2 → 2D isocurve map (all 3 footprint pairs), 3 → 3D
 - **Color tier system** — Blue (below vital) / Footprint color (normal) / Red (above limit)
 - **Supabase governance** — representative CSV import/export (atomic, no admin review), live overwrites, data debates with proof uploads, and append-only threshold governance (global limits + fractal vitals)
 - **Multi-city support** — Paris (full L4–L9), Lyon, Marseille, Toulouse demo branches
@@ -139,10 +139,11 @@ Gaia-siteweb/
 │   ├── index.css               # Global styles (Tailwind)
 │   ├── components/
 │   │   ├── app/                 # AppHeader.tsx, AppViewRouter.tsx (shell composition)
-│   │   ├── explorer/            # ExplorerView.tsx + ExplorerFilters/Viewport/Instructions/Legend,
-│   │   │                        # SelectedTerritoryDetails.tsx, LiveOverwriteForm.tsx
-│   │   ├── MapChart.tsx · TreemapChart.tsx · Benchmark1DChart.tsx
-│   │   ├── Isocurve2DChart.tsx · ThreeDChart.tsx · ActiveRegion3DColumn.tsx
+│   │   ├── explorer/            # ExplorerView.tsx + ExplorerFootprintSlots/YearRange/Viewport/Instructions,
+│   │   │                        # ExplorerRepresentativeColumn, SelectedTerritoryDetails.tsx, LiveOverwriteForm.tsx
+│   │   ├── MapChart.tsx · Benchmark1DChart.tsx · Footprint2DChart.tsx · ThreeDChart.tsx
+│   │   ├── TerritoryBadge.tsx   # Numbered badge in map colour (1D, 2D, 3D)
+│   │   ├── TreemapChart.tsx     # Not mounted
 │   │   ├── ContributionPanel.tsx · RepresentativePanel.tsx · AdminPanel.tsx
 │   │   ├── GlobalLimitsManager.tsx · VitalThresholdsManager.tsx · ResponsablesManager.tsx
 │   │   ├── DebateList.tsx · DebateChannel.tsx · DebateCreateForm.tsx · DebateStatusCard.tsx
@@ -160,10 +161,10 @@ Gaia-siteweb/
 │   ├── utils/
 │   │   ├── fractalMap.ts        # Map layer construction & feature matching
 │   │   ├── metrics.ts           # Metric snapshot extraction
-│   │   ├── mapMetrics.ts        # Color tiers for map / treemap
+│   │   ├── mapMetrics.ts        # Color tiers for the map
 │   │   ├── kgi.ts               # KGI calculation formulas
 │   │   ├── thresholds.ts        # Governed threshold resolver (+ thresholds.test.ts)
-│   │   └── isocurve2d.ts        # 2D isocurve math (case 1)
+│   │   └── isocurve2d.ts        # 2D isocurve math (3 footprint pairs)
 │   ├── hooks/
 │   │   ├── useGaiaContributions.ts # Stable Supabase state spine facade
 │   │   ├── gaiaContributions/      # Domain owner hooks + shared contract helpers
@@ -262,17 +263,25 @@ Footprint colors: Gaïa = Violet `#800080`, Energy = Brown `#a65e2e`, Carbon = G
 
 ## Visualization Modes
 
-### 🗺️ Map (Cartes)
-Interactive D3-Geo choropleth with click-to-select and double-click drill-down. Territories are color-coded by the active metric's tier. Supports fractal navigation with breadcrumb. A **Treemap** sub-mode (`mapDisplayMode`) renders the same data as population-sized rectangles (D3-Hierarchy).
+Up to three footprint slots; the number filled picks the chart. Selection (click) and drill-down
+(double-click) happen in the chart; each sub-territory carries the same numbered badge in its map
+colour.
 
-### 📊 1D Benchmark (One D)
-Population-proportional bar chart. Each territory's bar width represents its population. Shows temporal evolution from 1993 → 2050 with the selected year highlighted.
+### 🗺️ Locator map
+D3-Geo choropleth above the chart, color-coded by the active metric's tier. It shows the current
+level and selection; it drives nothing.
 
-### 📐 2D Isocurves (Two D)
-Isocurve plane — **case 1 only** today (resource vs energy performance, available for energy outside mobility). Other cases are tracked in `roadmap-status.md`.
+### 📊 1D Benchmark (1 footprint)
+Studied territory, then one equal-width block per sub-territory, against vital and limit lines.
+Reference year → optional trajectory year.
 
-### 📦 3D (Three D)
-SVG 3D view of the selected territory (`ThreeDChart.tsx`). A compact 3D column of the active fractal (`ActiveRegion3DColumn.tsx`) also appears in the left sidebar.
+### 📐 2D isocurve map (2 footprints)
+All three pairs are built (Gaïa + Énergie, Énergie + Carbone, Gaïa + Carbone). The most upstream
+footprint is the ordinate, the intensity the abscissa, the downstream footprint the isocurves;
+everything is normalized by its own vital (`utils/isocurve2d.ts`).
+
+### 📦 3D (3 footprints)
+SVG 3D view (`ThreeDChart.tsx`): height = Carbone, width = Énergie, depth = Gaïa.
 
 ---
 

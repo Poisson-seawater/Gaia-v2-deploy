@@ -11,16 +11,14 @@ aussi comme un test : « connecté en responsable, cette action admin doit reste
 
 | Fonction | Ce qu'elle doit faire | Pour vérifier | Détail |
 |---|---|---|---|
-| Carte géographique | Affiche les territoires en choroplèthe, coloriés par empreinte. | Ouvrir l'app : le titre `Visualisation Empreinte Gaïa` et la carte apparaissent. | [Visualisations](#/visualisations) |
-| Sélection d'un territoire | Un clic sélectionne un territoire et ouvre sa fiche. | Cliquer une région : la fiche de détail s'ouvre à droite. | [Hiérarchie fractale](#/hierarchie-fractale) |
-| Descente fractale | Un double-clic entre dans le territoire, révèle ses enfants. | Double-cliquer l'Europe : les régions filles apparaissent. | [Hiérarchie fractale](#/hierarchie-fractale) |
-| Fil d'Ariane | Remonte vers les territoires parents. | Cliquer un ancêtre du fil d'Ariane : la carte remonte d'un niveau. | [Hiérarchie fractale](#/hierarchie-fractale) |
-| Bascule Treemap | Passe de la carte géographique aux rectangles proportionnels à la population. | Cliquer le bouton `Treemap` : il passe actif (`aria-pressed=true`) et la vue change. | [Visualisations](#/visualisations) |
-| Vue 1D — Benchmark | Compare les territoires en barres, largeur ∝ population. | Ouvrir le mode 1D : des barres apparaissent, une par territoire du niveau affiché. | [Visualisations](#/visualisations) |
-| Vue 2D — Isocourbes | Affiche un fond d'isocourbes pour l'empreinte énergie hors mobilité. | Ouvrir le mode 2D sur la catégorie logement / empreinte énergie : les courbes s'affichent. | [Visualisations](#/visualisations) |
-| Vue 3D | Affiche le territoire sélectionné en relief SVG. | Ouvrir le mode 3D : la vue se dessine ; le bouton débat devient inactif. | [Visualisations](#/visualisations) |
-| Colonne 3D fractale | Mini-vue 3D de la fractale active, dans le menu gauche. | Sélectionner un territoire : la colonne latérale se met à jour avec sa forme. | [Visualisations](#/visualisations) |
-| Filtres Empreinte / Catégorie / Année | Change la donnée lue sans changer de territoire. Les années disponibles s'étendent dynamiquement si des imports représentant en ont publié de nouvelles. | Ouvrir les filtres `Catégorie` et `Année` (titres visibles) : cliquer une option recolore la carte. | [Règles & variables](#/regles-et-variables) |
+| Carte de repérage | Petite carte choroplèthe au-dessus du graphe : montre le niveau affiché et le territoire sélectionné. Elle ne pilote rien. | Ouvrir l'app : le titre `Visualisation Empreinte Gaïa`, la petite carte et le graphe apparaissent. | [Visualisations](#/visualisations) |
+| Sélection d'un territoire | Un clic sur un sous-territoire dans le graphe le sélectionne et remplit sa fiche. | Cliquer un bloc 1D : la fiche de détail se remplit dans le panneau Instructions, sous le graphe. | [Hiérarchie fractale](#/hierarchie-fractale) |
+| Descente fractale | Un double-clic dans le graphe entre dans le sous-territoire et affiche ses enfants. | Double-cliquer un bloc 1D : le libellé `Niveau cartographique` change et un bouton `Retour` apparaît. | [Hiérarchie fractale](#/hierarchie-fractale) |
+| Retour | Remonte d'un niveau. `Réinitialiser la vue` revient à la racine. | Après une descente, cliquer `Retour` : le niveau précédent revient. | [Hiérarchie fractale](#/hierarchie-fractale) |
+| Vue 1D — Benchmark | 1 empreinte choisie : un bloc par sous-territoire, tous de même largeur, avec traits vital / limite. | Ouvrir l'app (une seule empreinte par défaut) : un bloc par sous-territoire, rond numéroté en haut, nom en bas. | [Visualisations](#/visualisations) |
+| Vue 2D — Carte d'isocourbes | 2 empreintes choisies : carte d'isocourbes, pour les 3 paires (Gaïa + Énergie, Énergie + Carbone, Gaïa + Carbone). | Remplir `Empreinte 2` : les isocourbes et un point par sous-territoire s'affichent. | [Visualisations](#/visualisations) |
+| Vue 3D | 3 empreintes choisies : vue 3D en SVG. | Remplir `Empreinte 3` : la vue 3D se dessine. | [Visualisations](#/visualisations) |
+| Filtres Empreintes / Catégorie / Années | Change la donnée lue sans changer de territoire. Les années disponibles s'étendent dynamiquement si des imports représentant en ont publié de nouvelles. Carbone × Mobilité est bloqué (message à la place du graphe). | Cliquer une catégorie (`aria-pressed=true`), changer `Année de référence` ou `Année trajectoire passée ou future` : le graphe et la carte se mettent à jour. | [Règles & variables](#/regles-et-variables) |
 | Ouvrir un débat sur une donnée | Lance la contestation publique d'une valeur affichée. | Depuis une fiche territoire, cliquer `Commenter / ouvrir un débat` : le formulaire s'ouvre pré-rempli. | [Contribution](#/contribution) |
 | Modifier en direct *(responsable/admin)* | Publie immédiatement une nouvelle valeur (overwrite) sur une fractale exacte du représentant. | Connecté en responsable, ouvrir une de ses fractales exactes : le bouton `Modifier en direct (Overwrite)` est visible et ouvre le formulaire. | [Contribution](#/contribution) |
 | Modifier en direct refusé hors périmètre *(responsable)* | Bloque l'overwrite sur une fractale non attribuée, même descendante d'une fractale tenue. | Connecté en responsable, ouvrir une fractale non attribuée : le bouton `Modifier en direct` reste absent ou refuse la publication. | [Rôles & contributions](#/roles-et-contributions) |
@@ -101,8 +99,8 @@ déclenché **à la demande** par l'action « Escalade créateur » ci-dessus �
 
 ## Parcours de validation complet (~10 min)
 
-1. **Explorer** — ouvrir l'app, vérifier la carte et les filtres `Catégorie` / `Année`. Basculer en
-   Treemap, puis en vue 1D. Sélectionner un territoire.
+1. **Explorer** — ouvrir l'app, vérifier la carte, la catégorie et les années. Passer de 1 à 2 puis 3
+   empreintes (1D → 2D → 3D). Sélectionner un territoire.
 2. **Compte** — se connecter avec un compte représentant de test (`.env.ux.local`). Vérifier que
    `Mon compte` apparaît en en-tête.
 3. **Débats** — depuis le territoire sélectionné, ouvrir un débat (sans l'envoyer, ou avec un compte de

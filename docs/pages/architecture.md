@@ -30,11 +30,9 @@ graph TB
         Router[AppViewRouter.tsx]
         Explorer[ExplorerView.tsx]
         Map[MapChart.tsx — D3-Geo]
-        Tree[TreemapChart.tsx — D3-Hierarchy]
-        Bar[Benchmark1DChart.tsx]
-        Iso[Isocurve2DChart.tsx — case 1]
-        ThreeD[ThreeDChart.tsx]
-        Col[ActiveRegion3DColumn.tsx]
+        Bar[Benchmark1DChart.tsx — 1 footprint]
+        Iso[Footprint2DChart.tsx — 2 footprints, isocurve map]
+        ThreeD[ThreeDChart.tsx — 3 footprints]
         Contrib[ContributionPanel.tsx]
         Rep[RepresentativePanel.tsx]
         Admin[AdminPanel.tsx]
@@ -107,7 +105,7 @@ either the explorer or the routed panel view:
 | Hook | File | Owns |
 |------|------|------|
 | `useAppNavigation` | `src/hooks/useAppNavigation.ts` | `appView`, debate return-view, view transitions (`openDebate`, `submitDebate`, `backToExplore`, `backFromDebate`) |
-| `useExplorerState` | `src/hooks/useExplorerState.ts` | `activeType`, `activeCategory`, `activeYear`, `visualMode`, `mapDisplayMode`, `selectedFractalId`, `mapContextId`, drill-down handlers |
+| `useExplorerState` | `src/hooks/useExplorerState.ts` | `footprints` (1–3 slots; `activeType` = slot 1, `dimension` = slot count), `activeCategory`, `referenceYear`, `trajectoryYear`, `selectedFractalId`, `mapContextId`, drill-down handlers |
 | `useLiveOverwriteDraft` | `src/hooks/useLiveOverwriteDraft.ts` | The live-overwrite form draft (open manually or pre-filled from an accepted debate), validation, submit |
 
 `App.tsx` itself keeps only the theme toggle (`localStorage` key `gaia-theme`) and a couple of
@@ -117,8 +115,9 @@ It renders:
 - **`AppHeader`** (`src/components/app/AppHeader.tsx`) — top nav, role-aware menu entries, pending-total
   badge, theme toggle.
 - **`ExplorerView`** (`src/components/explorer/ExplorerView.tsx`) when `appView === 'explore'` — composed
-  of `ExplorerFilters`, `ExplorerViewport`, `ExplorerInstructions`, `ExplorerLegend`, plus
-  `SelectedTerritoryDetails` and `LiveOverwriteForm` for the detail/edit flow.
+  of `ExplorerFootprintSlots` (footprints + category), `ExplorerYearRange`, `ExplorerViewport`,
+  `ExplorerInstructions` (which holds `SelectedTerritoryDetails` → `LiveOverwriteForm` for the
+  detail/edit flow), `ExplorerRepresentativeColumn` and `DebateStatusCard`.
 - **`AppViewRouter`** (`src/components/app/AppViewRouter.tsx`) for every other `appView` — a sequence of
   `if (appView === …)` returns, one per panel.
 
@@ -127,8 +126,8 @@ It renders:
 `create-debate → DebateCreateForm` · `debates → DebateList` · `explore` is handled directly by
 `App.tsx` via `ExplorerView`, not by the router.
 
-`src/utils/explorerSelection.ts` holds the shared `AppView` / `ActiveType` / `VisualMode` /
-`MapDisplayMode` types plus `TYPE_LABELS` and the `buildSelectedTerritoryDetails` helper — the
+`src/utils/explorerSelection.ts` holds the shared `AppView` / `ActiveType` types plus
+`TYPE_LABELS`, `CATEGORY_LABELS`, `getMapContextLabel` and the `buildSelectedTerritoryDetails` helper — the
 contract both `App.tsx` and its child hooks/components import against.
 
 > Note: two footprint vocabularies coexist — `EmpreinteType = 'gaia' | 'energy' | 'carbon'`
@@ -137,16 +136,18 @@ contract both `App.tsx` and its child hooks/components import against.
 
 ### 3.2 Visualization Components
 
-The explorer offers several readings of the same footprint datum:
+The number of chosen footprints picks the chart (`getDimension`, `utils/explorerFootprints.ts`):
 
 | Component | File | Purpose |
 |-----------|------|---------|
-| `MapChart` | `components/MapChart.tsx` | D3-Geo choropleth, click to select / double-click to drill down |
-| `TreemapChart` | `components/TreemapChart.tsx` | D3-Hierarchy population rectangles (sub-mode of `cartes`) |
-| `Benchmark1DChart` | `components/Benchmark1DChart.tsx` | Population-width bars, 1993/2023/2050 trajectories |
-| `Isocurve2DChart` | `components/Isocurve2DChart.tsx` | 2D isocurves — **case 1 only** (énergie hors mobilité) |
-| `ThreeDChart` | `components/ThreeDChart.tsx` | SVG 3D view (measures its own container) |
-| `ActiveRegion3DColumn` | `components/ActiveRegion3DColumn.tsx` | Compact 3D column of the active fractal, left sidebar |
+| `MapChart` | `components/MapChart.tsx` | D3-Geo locator map above the chart: shows the level and the selection, drives nothing |
+| `Benchmark1DChart` | `components/Benchmark1DChart.tsx` | 1 footprint: equal-width blocks, vital/limit lines, reference → trajectory year |
+| `Footprint2DChart` | `components/Footprint2DChart.tsx` | 2 footprints: isocurve map, the 3 pairs (math in `utils/isocurve2d.ts`) |
+| `ThreeDChart` | `components/ThreeDChart.tsx` | 3 footprints: SVG 3D view (measures its own container) |
+
+Selection (click) and drill-down (double-click) happen in the chart. Each sub-territory carries
+the same numbered badge in its map colour (`TerritoryBadge.tsx`, `utils/fractalPalette.ts`).
+`TreemapChart.tsx` is still in the tree but is not mounted anywhere.
 
 ### 3.3 The four data flows
 
@@ -401,7 +402,7 @@ pipeline to the display, making `fractalMap.ts` fractal-agnostic, fully data-dri
 | `react` / `react-dom` | `^19.2.4` | UI framework |
 | `@supabase/supabase-js` | `^2.105.4` | Auth, DB queries, RPC, storage |
 | `d3-geo` | `^3.1.1` | Map projections / paths |
-| `d3-hierarchy` | `^3.1.2` | Treemap layout |
+| `d3-hierarchy` | `^3.1.2` | Treemap layout (`TreemapChart.tsx`, not mounted) |
 | `lucide-react` | `^0.577.0` | Icons |
 | `vite` | `^8.0.0` | Dev server + bundler |
 | `typescript` | `~5.9.3` | Static typing |

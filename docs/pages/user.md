@@ -4,7 +4,7 @@ Tu connais déjà la carte, les fractales et les couleurs. Cette page passe à l
 
 ## 1. Naviguer en profondeur
 
-Tu sais déjà entrer dans un territoire. Ici tu vas jusqu'au bout : du monde jusqu'à ton quartier, en double-cliquant pour descendre et en suivant le fil d'Ariane pour remonter. Certains territoires sont à cheval sur plusieurs pays — ils comptent comme un seul.
+Tu sais déjà entrer dans un territoire. Ici tu vas jusqu'au bout : du monde jusqu'à ton quartier, en double-cliquant dans le graphe pour descendre et avec le bouton `Retour` pour remonter. Certains territoires sont à cheval sur plusieurs pays — ils comptent comme un seul.
 
 → [Naviguer en profondeur](#/hierarchie-fractale)
 

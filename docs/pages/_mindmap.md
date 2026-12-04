@@ -32,7 +32,7 @@ markmap:
 ### [KGI & Indicateurs](index.html#/kgi-et-indicateurs)
 - calcul de l'empreinte via seuils vitaux et limites
 ### [Visualisations](index.html#/visualisations)
-- carte, treemap, benchmark, isocourbe et vue 3D
+- 1 empreinte = 1D, 2 = carte d'isocourbes (3 paires), 3 = vue 3D ; petite carte de repérage
 ### [Contribution](index.html#/contribution)
 - import/export CSV représentant, overwrites immédiats et débats publics
 ### [Charte graphique](index.html#/charte-graphique)

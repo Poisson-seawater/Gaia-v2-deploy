@@ -6,55 +6,66 @@ les mêmes filtres (empreinte, catégorie, année) et la même résolution de se
 
 ## Modes disponibles
 
-L'explorateur bascule sur l'état `visualMode` (`cartes` / `1d` / `2d` / `3d`). À l'intérieur du mode
-`cartes`, un sous-mode `mapDisplayMode` (`geographic` / `treemap`) choisit entre la carte et le
-treemap.
+L'explorateur ne bascule plus entre des modes : le **nombre d'empreintes choisies** décide du
+graphe (`getDimension`, `src/utils/explorerFootprints.ts`). Trois sélecteurs « Empreinte 1 / 2 / 3 » :
+le 1 fixe l'empreinte active (jamais vide), le 2 ajoute les isocourbes, le 3 passe en 3D.
 
-| Mode | Composant | Description |
+| Empreintes choisies | Graphe | Composant |
 |---|---|---|
-| **Carte géographique** | `MapChart.tsx` (D3-Geo) | Carte choroplèthe SVG, clic pour sélectionner, double-clic pour descendre d'un niveau, fil d'Ariane pour remonter. |
-| **Treemap** | `TreemapChart.tsx` (D3-Hierarchy) | Rectangles dimensionnés par population, même donnée que la carte (sous-mode de `cartes`). |
-| **1D — Benchmark** | `Benchmark1DChart.tsx` | Barres dont la largeur ∝ population ; trajectoires 1993 → 2050 avec l'année active mise en avant. |
-| **2D — Isocourbes** | `Isocurve2DChart.tsx` | Plan d'isocourbes (**cas 1 uniquement** aujourd'hui, voir ci-dessous). |
-| **3D** | `ThreeDChart.tsx` | Vue 3D en SVG du territoire sélectionné (mesure son propre conteneur). |
-| **Colonne 3D fractale** | `ActiveRegion3DColumn.tsx` | Colonne 3D compacte de la fractale active, dans le menu de gauche. |
+| 1 | **1D — Benchmark** | `Benchmark1DChart.tsx` |
+| 2 | **2D — Carte d'isocourbes** | `Footprint2DChart.tsx` |
+| 3 | **3D** | `ThreeDChart.tsx` |
 
-> Le bouton « ouvrir un débat » est **désactivé en mode 3D** (`canCreate={visualMode !== '3d'}`).
+Au-dessus du graphe, une **petite carte** (`MapChart.tsx`, D3-Geo) montre le niveau affiché et le
+territoire sélectionné. Elle ne pilote rien : la sélection (clic) et la descente d'un niveau
+(double-clic) se font dans le graphe ; le bouton « Retour » remonte d'un niveau.
 
 ## Filtres communs
 
-- **Empreinte** : Gaïa, Énergie, Carbone.
+- **Empreintes** : Gaïa, Énergie, Carbone (une empreinte ne peut occuper qu'un sélecteur).
 - **Catégorie** : Logement, Mobilité, Alimentation, Achats.
-- **Année** : 1993, 2023, 2050 en base, plus toute année entre 1900 et 2100 publiée par un
-  [import CSV représentant](#/contribution). La liste se met à jour dès qu'une publication introduit
-  une nouvelle année.
+- **Année de référence** : 1993, 2023, 2050 en base, plus toute année entre 1900 et 2100 publiée par
+  un [import CSV représentant](#/contribution). La liste se met à jour dès qu'une publication
+  introduit une nouvelle année.
+- **Année trajectoire passée ou future** : seconde année tracée en flèche depuis l'année de
+  référence, ou « Aucune ».
 
 La seule combinaison structurellement bloquée est **carbone × mobilité** (cf.
-[KGI & Indicateurs](#/kgi-et-indicateurs)).
+[KGI & Indicateurs](#/kgi-et-indicateurs)) : elle s'applique à chaque empreinte choisie, et un
+message remplace le graphe.
 
-## Mode Carte
+## 1D — Benchmark
 
-Carte choroplèthe centrée sur l'Europe, avec descente fractale (pays → régions → départements →
-arrondissements → quartiers, branche France de démonstration). Quand aucune géométrie réelle
-n'existe à bas niveau, l'app génère des **polygones de grille synthétiques** pour permettre la
-descente. La logique de couches vit dans `src/utils/fractalMap.ts`.
+**Lecture** : le territoire étudié à gauche, puis un bloc par sous-territoire, **tous de même
+largeur**. La valeur d'empreinte est positionnée par rapport au seuil vital et à la limite (traits).
+Chaque sous-territoire porte en haut un rond numéroté de la couleur qu'il a sur la carte, son nom
+en bas (cliquable). La trajectoire relie l'année de référence à l'année trajectoire.
 
-## Mode 1D — Benchmark
+## 2D — Carte d'isocourbes
 
-**Lecture** : un bloc par territoire du niveau affiché ; largeur ∝ population ; la valeur d'empreinte
-est positionnée par rapport au seuil vital (trait) et à la plage des sous-fractales. Les années
-1993 / 2023 / 2050 permettent de lire une trajectoire.
+Deux empreintes donnent une **carte d'isocourbes**, pas un nuage de points. La **paire** décide des
+axes, jamais l'ordre des sélecteurs : l'empreinte la plus en amont (Gaïa → Énergie → Carbone) va en
+ordonnée. **Les trois paires sont construites** :
 
-## Mode 2D — Isocourbes (cas 1)
+| Paire | Ordonnée `Y` | Abscisse `X` (intensité) | Isocourbes `A` |
+|---|---|---|---|
+| Gaïa + Énergie | Gaïa / personne | énergie par unité Gaïa | énergie / personne |
+| Énergie + Carbone | énergie / personne | facteur d'émission (CO₂ / énergie) | CO₂ / personne |
+| Gaïa + Carbone | Gaïa / personne | intensité carbone (CO₂ / Gaïa) | CO₂ / personne |
 
-Le mode 2D affiche un fond d'**isocourbes** (entières en traits pleins, demi-entières en pointillés)
-avec l'isocourbe vitale en bleu et l'isocourbe limite en rouge.
+- Toutes les valeurs sont divisées par leur propre seuil vital : **vital = 1** sur chaque axe, et
+  chaque isocourbe suit `Y = A / X`. Les maths vivent dans `src/utils/isocurve2d.ts`.
+- Isocourbe vitale en bleu, isocourbe limite en rouge, paliers intermédiaires en pointillés de la
+  couleur de l'empreinte des isocourbes. La zone cible (entre vital et limite) est teintée.
+- Descendre = sobriété (moins de `Y`) ; aller à gauche = efficacité (moins de `A` par unité de `Y`).
+- Un point par sous-territoire, rond numéroté de sa couleur carte, surface ∝ population ; la flèche
+  mène à l'année trajectoire. Un territoire à intensité extrême sort du cadre et est signalé sous le
+  titre (« N territoire(s) hors cadre »).
 
-- **Cas 1 (implémenté)** : ordonnée = empreinte ressource, isocourbe énergie, abscisse =
-  performance (E/R). Disponible pour le type **énergie hors mobilité** (cf.
-  `src/utils/isocurve2d.ts`).
-- Les autres cas (intensité carbone C/E, facteur d'émission C/R) **ne sont pas encore construits** —
-  point ouvert suivi dans `roadmap-status.md`.
+## 3D
+
+Trois empreintes : hauteur = Carbone, largeur = Énergie, profondeur = Gaïa (surface). Même rond
+numéroté couleur carte que la 1D et la 2D.
 
 ## Palette de couleurs
 

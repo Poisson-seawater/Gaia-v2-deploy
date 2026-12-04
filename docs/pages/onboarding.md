@@ -119,7 +119,7 @@ Read files in this order to understand the data flow:
 |----------------|---------------|
 | Add a new territory | `src/data/fractalTree.ts` |
 | Change default threshold values | `src/constants.ts` (THRESHOLDS) — governed overrides live in Supabase `threshold_changes` |
-| Add a new visualization mode | `src/hooks/useExplorerState.ts` (`visualMode` state) + `src/components/explorer/ExplorerViewport.tsx` + new chart component |
+| Add or change a chart | `src/components/explorer/ExplorerViewport.tsx` (picks the chart from `dimension` = number of footprints, `src/utils/explorerFootprints.ts`) + the chart component |
 | Change map colors | `src/constants.ts` |
 | Add a new metric type | `src/utils/metrics.ts` + `src/data/types.ts` |
 | Add a new GeoJSON dataset | `public/geo/` + `src/data/geoSources.ts` + `src/utils/fractalMap.ts` |
