@@ -37,7 +37,11 @@ message remplace le graphe.
 ## 1D — Benchmark
 
 **Lecture** : le territoire étudié à gauche, puis un bloc par sous-territoire, **tous de même
-largeur**. La valeur d'empreinte est positionnée par rapport au seuil vital et à la limite (traits).
+largeur**. L'axe vertical est en **multiples du vital du territoire étudié** (1 = vital, valeur réelle
+rappelée dans le titre de l'axe) ; c'est une flèche de la couleur de l'empreinte, placée entre le territoire
+étudié et ses sous-territoires. Les chiffres au-dessus des points sont dans cette unité ; la valeur réelle
+du territoire sélectionné est dans le bloc Instructions. La valeur d'empreinte est positionnée par rapport
+au seuil vital et à la limite (traits).
 Chaque sous-territoire porte en haut un rond numéroté de la couleur qu'il a sur la carte, son nom
 en bas (cliquable). La trajectoire relie l'année de référence à l'année trajectoire.
 
@@ -58,8 +62,9 @@ ordonnée. **Les trois paires sont construites** :
 - Isocourbe vitale en bleu, isocourbe limite en rouge, paliers intermédiaires en pointillés de la
   couleur de l'empreinte des isocourbes. La zone cible (entre vital et limite) est teintée.
 - Descendre = sobriété (moins de `Y`) ; aller à gauche = efficacité (moins de `A` par unité de `Y`).
-- Un point par sous-territoire, rond numéroté de sa couleur carte, surface ∝ population ; la flèche
-  mène à l'année trajectoire. Un territoire à intensité extrême sort du cadre et est signalé sous le
+- Un point par sous-territoire, rond numéroté de sa couleur carte, surface ∝ population ; la flèche,
+  de la couleur de l'empreinte des isocourbes (marron pour l'énergie, gris pour le carbone), mène à
+  l'année trajectoire. Un territoire à intensité extrême sort du cadre et est signalé sous le
   titre (« N territoire(s) hors cadre »).
 
 ## 3D
