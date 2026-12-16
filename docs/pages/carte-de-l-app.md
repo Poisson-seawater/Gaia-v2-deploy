@@ -66,7 +66,7 @@ de validation admin.
 |---|---|---|---|
 | Territoires gérés | Liste toutes les fractales exactes attribuées au représentant. | Ouvrir `Espace Représentant` : le titre `Liste de vos territoires gérés` affiche le périmètre. | [Rôles & contributions](#/roles-et-contributions) |
 | Historique des modifications | Trace toutes les modifications en direct déjà publiées. | Dans `Espace Représentant`, la section `Historique des modifications directes` liste les overwrites passés. | [Contribution](#/contribution) |
-| Fixer un seuil vital fractal | Définit le minimum vital propre à une fractale du périmètre exact. | Dans `Seuils vitaux`, fixer une valeur pour une fractale gérée : elle s'applique à cette fractale. | [KGI & Indicateurs](#/kgi-et-indicateurs) |
+| Fixer un seuil vital fractal | Définit le minimum vital propre à une fractale du périmètre exact. | Dans `Vitals et Limites`, fixer une valeur pour une fractale gérée : elle s'applique à cette fractale. | [KGI & Indicateurs](#/kgi-et-indicateurs) |
 | Débats ouverts sur le périmètre | Liste les débats concernant les fractales gérées. | La section `Débats citoyens ouverts sur vos périmètres` liste les fils actifs. | [Contribution](#/contribution) |
 | Accès admin masqué *(responsable)* | Un responsable non-admin ne voit ni le bouton ni les surfaces réservées à l'admin. | Connecté en responsable, `Espace Admin` est absent de l'en-tête. | [Rôles & contributions](#/roles-et-contributions) |
 
