@@ -36,8 +36,10 @@ message remplace le graphe.
 
 ## 1D — Benchmark
 
-**Lecture** : le territoire étudié à gauche, puis un bloc par sous-territoire, **tous de même
-largeur**. L'axe vertical est en **multiples du vital du territoire étudié** (1 = vital, valeur réelle
+**Lecture** : le territoire étudié à gauche, puis un bloc par sous-territoire, de **largeur
+proportionnelle à sa population** (2050 aux niveaux monde et Europe). Une colonne ne descend jamais sous
+1/5 de la plus large de son groupe (règle 1:5 du découpage) : sous l'Europe, les petits territoires
+(Corse, Malte, petits cantons, départements, communes) sont donc élargis. L'axe vertical est en **multiples du vital du territoire étudié** (1 = vital, valeur réelle
 rappelée dans le titre de l'axe) ; c'est une flèche de la couleur de l'empreinte, placée entre le territoire
 étudié et ses sous-territoires. Les chiffres au-dessus des points sont dans cette unité ; la valeur réelle
 du territoire sélectionné est dans le bloc Instructions. La valeur d'empreinte est positionnée par rapport
@@ -70,7 +72,8 @@ ordonnée. **Les trois paires sont construites** :
 ## 3D
 
 Trois empreintes : hauteur = Carbone, largeur = Énergie, profondeur = Gaïa (surface). Même rond
-numéroté couleur carte que la 1D et la 2D.
+numéroté couleur carte que la 1D et la 2D. La **surface du rond** suit la population du territoire, avec le même plafond 1:5 que la
+1D (un rond n'est jamais moins de 5 fois plus petit en surface que le plus grand du groupe).
 
 ## Palette de couleurs
 
