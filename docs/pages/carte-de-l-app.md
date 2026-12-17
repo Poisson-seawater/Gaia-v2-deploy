@@ -66,7 +66,7 @@ de validation admin.
 |---|---|---|---|
 | Territoires gérés | Liste toutes les fractales exactes attribuées au représentant. | Ouvrir `Espace Représentant` : le titre `Liste de vos territoires gérés` affiche le périmètre. | [Rôles & contributions](#/roles-et-contributions) |
 | Historique des modifications | Trace toutes les modifications en direct déjà publiées. | Dans `Espace Représentant`, la section `Historique des modifications directes` liste les overwrites passés. | [Contribution](#/contribution) |
-| Fixer un seuil vital fractal | Définit le minimum vital propre à une fractale du périmètre exact. | Dans `Vitals et Limites`, fixer une valeur pour une fractale gérée : elle s'applique à cette fractale. | [KGI & Indicateurs](#/kgi-et-indicateurs) |
+| Fixer un seuil vital fractal | Définit le minimum vital propre à une fractale du périmètre exact. | Dans `Vitals et Limites`, fixer une valeur pour une fractale gérée : elle s'applique à cette fractale, pour toutes les années (de 1993 à 2050) ; la décision la plus récente remplace la précédente. | [KGI & Indicateurs](#/kgi-et-indicateurs) |
 | Débats ouverts sur le périmètre | Liste les débats concernant les fractales gérées. | La section `Débats citoyens ouverts sur vos périmètres` liste les fils actifs. | [Contribution](#/contribution) |
 | Accès admin masqué *(responsable)* | Un responsable non-admin ne voit ni le bouton ni les surfaces réservées à l'admin. | Connecté en responsable, `Espace Admin` est absent de l'en-tête. | [Rôles & contributions](#/roles-et-contributions) |
 
@@ -79,7 +79,7 @@ imports CSV et overwrites se publient directement (voir [Contribuer](#/contribut
 |---|---|---|---|
 | Rejeter un overwrite | Retire une modification en direct déjà publiée. | Onglet `Modifications (Overwrites)` : rejeter un overwrite le retire de la liste active. | [Contribution](#/contribution) |
 | Modérer les débats signalés | Traite les débats signalés par la communauté. | Onglet `Débats signalés` : le compteur correspond aux débats + escalades ouvertes. | [Contribution](#/contribution) |
-| Limites mondiales | Fixe le seuil limite planétaire par empreinte × catégorie. | Onglet `Limites mondiales` : modifier une limite met à jour l'historique. | [KGI & Indicateurs](#/kgi-et-indicateurs) |
+| Limites mondiales | Fixe le seuil limite planétaire par empreinte × catégorie. | Onglet `Limites mondiales` : modifier une limite met à jour l'historique ; la nouvelle limite vaut pour toutes les années. | [KGI & Indicateurs](#/kgi-et-indicateurs) |
 | Constructeur de chaîne (annuaire) | Attribue ou révoque un représentant, fractale exacte par fractale exacte. | Onglet `Constructeur de chaine` : ancrer un compte sur une fractale L9 l'ajoute à l'annuaire. | [Rôles & contributions](#/roles-et-contributions) |
 | Redécoupage — fusions | Fusionne des territoires voisins en un seul. | Onglet `Redécoupage`, section `Redécoupages actifs` : une fusion validée apparaît dans la liste. | [Hiérarchie fractale](#/hierarchie-fractale) |
 | Redécoupage — proposition topologique | Prépare une proposition de redécoupage relue avant publication. | Onglet `Redécoupage`, bloc `Proposition topologique reviewable` : une proposition en cours s'affiche avant publication. | [Hiérarchie fractale](#/hierarchie-fractale) |

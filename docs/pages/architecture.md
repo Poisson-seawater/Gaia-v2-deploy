@@ -304,13 +304,17 @@ System default thresholds live in `constants.ts` (`THRESHOLDS`). Governed overri
 
 - **Global limit** (`threshold_kind = 'limit'`, `fractal_id = NULL`) — admin only.
 - **Fractal vital** (`threshold_kind = 'vital'`, `fractal_id` required) — responsable with direct
-  attribution, current calendar year only.
+  attribution.
+
+`effective_year` is stored for information only (the year the decision was made); it no longer
+filters anything.
 
 `src/utils/thresholds.ts` resolves the effective value (`resolveEffectiveThreshold`,
 `resolveThresholdPair`, `applyEffectiveThresholds`, `getSystemThresholdYear`; covered by
-`thresholds.test.ts`, run via `npm run test:thresholds`). Resolution is **non-retroactive** (a
-threshold doesn't change anything before its effective year) and walks up ancestors before falling
-back to the system default.
+`thresholds.test.ts`, run via `npm run test:thresholds`). Resolution is **retroactive** (spec 038):
+a decision applies to every year, past included, and the latest recorded decision (`created_at`,
+then `id`) wins. It walks up ancestors before falling back to the system default, which still
+varies by year.
 
 ### 5.3 Color tiers — `mapMetrics.ts` / `kgi.ts`
 

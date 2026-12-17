@@ -79,7 +79,7 @@ Hub des types de domaine côté front :
 
 ### `thresholds.ts` — Threshold resolver (testé)
 - `resolveEffectiveThreshold`, `resolveThresholdPair`, `applyEffectiveThresholds`,
-  `getSystemThresholdYear` — résolution non-rétroactive, remontée d'ancêtres, repli sur défaut système.
+  `getSystemThresholdYear` — résolution valable pour toutes les années (la dernière décision enregistrée l'emporte), remontée d'ancêtres, repli sur défaut système.
 - Tests : `src/utils/thresholds.test.ts` (`npm run test:thresholds`).
 
 ### `kgi.ts` — KGI Calculations
