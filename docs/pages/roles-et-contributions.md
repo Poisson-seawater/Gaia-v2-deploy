@@ -10,10 +10,10 @@ Cette page explique les permissions. Les circuits de publication sont détaillé
 |---|---|---|
 | **Visiteur** | Aucun compte requis | Explorer les cartes et lire les débats publics. |
 | **Utilisateur** | Création de compte et profil | Ouvrir un débat sur une donnée. Il peut écrire dans les débats qu'il a créés ou auxquels il a été invité. |
-| **Représentant** *(responsable de fractale)* | Attribution directe par un admin, fractale par fractale | Exporter/importer le CSV et publier des overwrites sur ses fractales exactes ; décider des débats de son périmètre. |
+| **Représentant** *(responsable de fractale)* | Nommé par l'admin ou par le représentant au-dessus | Exporter/importer le CSV et publier des overwrites sur ses territoires gérés et suivis ; décider des débats de son périmètre ; renommer ses territoires gérés. |
 | **Admin Gaïa** | Promotion manuelle en base | Nomme les représentants, rejette les overwrites, modère les débats, gère les seuils et limites mondiaux, pilote le redécoupage territorial. |
 
-## Le périmètre d'un représentant : fractale exacte, pas d'héritage
+## Le périmètre d'un représentant : fractale exacte, plus les territoires suivis
 
 > [!note] Depuis l'import CSV représentant (spec 019), le périmètre suit la **fractale exacte
 > attribuée** — il ne s'étend plus automatiquement aux descendants. C'est un changement par rapport à
@@ -23,11 +23,24 @@ Cette page explique les permissions. Les circuits de publication sont détaillé
   ni sur ses autres descendants, sauf attribution séparée pour chacun.
 - Un compte peut détenir **plusieurs** attributions exactes en même temps : par exemple `1.2.2` et
   `1.2.5`, sans lien de parenté entre elles.
-- Une action sur une fractale non explicitement attribuée est refusée, y compris si elle est
-  géographiquement incluse dans une fractale détenue.
-- La nomination reste ancrée à un niveau L9 puis peut s'étendre vers les niveaux supérieurs, mais
-  chaque niveau franchi doit être attribué explicitement pour donner un droit d'édition dessus (voir
-  « Nomination des représentants » ci-dessous).
+- Une action sur une fractale non attribuée est refusée, même si elle est géographiquement incluse dans
+  une fractale détenue, **sauf** si elle est suivie en l'absence de collège (voir ci-dessous).
+- Une chaîne part d'un territoire (son sommet) et descend un niveau à la fois ; chaque niveau tenu est
+  une attribution exacte (voir « Nomination des représentants » ci-dessous).
+
+### Territoires suivis en l'absence de collège
+
+Un territoire **sans représentant** est **suivi** par le représentant le plus proche au-dessus de lui.
+Sur un territoire suivi, ce représentant décide vital, limite et valeurs des empreintes (overwrite,
+import CSV) et tranche les débats. Le Mot du Collège et le renommage restent réservés aux territoires
+gérés. Dès qu'un représentant est nommé sur un territoire suivi, il quitte la liste et le droit tombe ;
+les valeurs déjà saisies restent en vigueur. La liste est calculée, jamais enregistrée.
+
+### Renommer un territoire
+
+Un représentant peut renommer chacun de ses territoires gérés (Espace Représentant, onglet
+« Territoires gérés et suivis »). Le nouveau nom s'affiche pour tous, partout ; « Revenir au nom
+officiel » l'annule.
 
 Dans l'onglet **Contribuer**, l'export et l'import CSV ne couvrent que les fractales exactes du
 représentant. Dans **Explorer**, le bouton de modification directe suit la même règle pour un
@@ -81,12 +94,16 @@ la nouvelle valeur.
 
 ## Nomination des représentants
 
-1. L'admin ouvre **Espace Admin**, puis **Constructeur de chaîne**.
-2. L'annuaire liste les comptes et leurs responsabilités actuelles.
-3. L'admin ancre d'abord la personne sur une fractale L9.
-4. Il peut ensuite la promouvoir vers le niveau parent, un niveau à la fois — chaque promotion ajoute
-   une attribution exacte à ce niveau, elle ne remplace pas les attributions déjà tenues.
-5. Une révocation suit l'ordre inverse, du niveau le plus haut vers L9.
+1. Un représentant nomme une personne sans territoire sur **n'importe quel territoire libre sous lui**
+   (Espace Représentant, onglet « Attribuer un sous-territoire »), en descendant niveau par niveau.
+   L'admin fait de même depuis **Espace Admin › Constructeur de chaîne**, à partir de la planète.
+2. Ce territoire devient le **sommet** de la chaîne de la personne nommée.
+3. La personne nommée **descend elle-même** sa chaîne, un sous-territoire direct à la fois, jusqu'à un
+   quartier (niveau 8). Un encadré « Votre chaîne s'arrête à … » le lui rappelle.
+4. Une chaîne qui n'atteint pas un quartier est permise, mais signalée à l'admin dans
+   « Représentants sans quartier » : chaîne arrêtée en route, ou aucun quartier sous le territoire.
+5. Un retrait se fait du **bas vers le haut** ; « Retirer » côté représentant enlève toute la chaîne
+   de la personne.
 
 Les imports CSV et overwrites déjà publiés restent dans l'historique après une révocation.
 

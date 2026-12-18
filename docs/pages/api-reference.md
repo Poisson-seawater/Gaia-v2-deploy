@@ -197,7 +197,10 @@ Composants principaux (plus les dossiers `app/`, `explorer/`, `ui/`). Les vues s
 | `DebateStatusCard` | Carte d'état du débat sur la donnée sélectionnée |
 | `AccountPanel` | Authentification / profil |
 | `AuthForm` | Formulaire d'authentification partagé |
-| `AnchorPicker` | Sélecteur d'ancrage (chaîne de représentant) |
+| `TerritoryCascadePicker` | Choix d'un territoire niveau par niveau (nomination, constructeur de chaîne) |
+| `ChainExtensionNotice` | Encadré « Votre chaîne s'arrête à … » (descente de sa chaîne) |
+| `ChainAlertList` | Alerte admin « Représentants sans quartier » |
+| `FollowedTerritories` | Liste dépliable et recherche des territoires suivis |
 
 ---
 
