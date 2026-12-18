@@ -32,10 +32,10 @@ aussi comme un test : « connecté en responsable, cette action admin doit reste
 | Réinitialisation du mot de passe | Envoie un lien de réinitialisation par email. | Cliquer `Mot de passe oublié` : un message de confirmation d'envoi s'affiche. | [Rôles & contributions](#/roles-et-contributions) |
 | Modifier son profil | Met à jour le type de profil (citoyen, association, entreprise…) et sa localisation. | Dans `Compte`, changer le type de profil et enregistrer : le nouveau profil s'affiche. | [Rôles & contributions](#/roles-et-contributions) |
 
-## Contribuer *(responsable)*
+## Contribuer *(admin)*
 
-L'onglet `Contribuer` n'apparaît que pour un compte représentant (au moins une fractale exacte
-attribuée). C'est le circuit d'import/export CSV — le circuit unique de contribution en masse, sans file
+L'onglet `Contribuer` n'apparaît que pour un compte admin (depuis décembre 2026 ; les représentants
+passent par le Rapport annuel). C'est le circuit d'import/export CSV — le circuit unique de contribution en masse, sans file
 de validation admin.
 
 | Fonction | Ce qu'elle doit faire | Pour vérifier | Détail |
@@ -64,8 +64,11 @@ de validation admin.
 
 | Fonction | Ce qu'elle doit faire | Pour vérifier | Détail |
 |---|---|---|---|
-| Territoires gérés | Liste toutes les fractales exactes attribuées au représentant. | Ouvrir `Espace Représentant` : le titre `Liste de vos territoires gérés` affiche le périmètre. | [Rôles & contributions](#/roles-et-contributions) |
-| Historique des modifications | Trace toutes les modifications en direct déjà publiées. | Dans `Espace Représentant`, la section `Historique des modifications directes` liste les overwrites passés. | [Contribution](#/contribution) |
+| Territoires gérés et suivis | Un seul arbre : territoires gérés, suivis, et ceux tenus par d'autres en dessous. | Ouvrir `Espace Représentant` › `Territoires gérés et suivis` : l'arbre part des L3 et se déplie. | [Rôles & contributions](#/roles-et-contributions) |
+| Écrire aux représentants | Cases en cascade, puis e-mail en copie cachée aux représentants des territoires cochés. | Cocher un territoire, décocher une branche : la barre affiche « sauf … » et le nombre de destinataires change. | [Rôles & contributions](#/roles-et-contributions) |
+| Dernières modifications | Liste les overwrites du périmètre ; bouton vers Vitals et Limites. | Onglet `Dernières modifications`, cliquer `Voir vital et limite` : l'onglet Vitals et Limites s'ouvre sur ce territoire et cette empreinte. | [Contribution](#/contribution) |
+| Rapport annuel | Export / import / envoi selon le calendrier ; liste des envois des sous-territoires. | Onglet `Rapport annuel` : la phase affichée suit la date (en dev, `?rapportDate=AAAA-MM-JJ` simule l'affichage seulement). | [Contribution](#/contribution) |
+| Retirer un représentant | Formulaire : territoire qui décide, date, motif ; bandeau + e-mail pour la personne retirée. | Onglet `Attribuer un sous-territoire`, `Retirer` : le bouton du formulaire reste grisé tant qu'aucun territoire qui décide n'est choisi. | [Rôles & contributions](#/roles-et-contributions) |
 | Fixer un seuil vital fractal | Définit le minimum vital propre à une fractale du périmètre exact. | Dans `Vitals et Limites`, fixer une valeur pour une fractale gérée : elle s'applique à cette fractale, pour toutes les années (de 1993 à 2050) ; la décision la plus récente remplace la précédente. | [KGI & Indicateurs](#/kgi-et-indicateurs) |
 | Débats ouverts sur le périmètre | Liste les débats concernant les fractales gérées. | La section `Débats citoyens ouverts sur vos périmètres` liste les fils actifs. | [Contribution](#/contribution) |
 | Accès admin masqué *(responsable)* | Un responsable non-admin ne voit ni le bouton ni les surfaces réservées à l'admin. | Connecté en responsable, `Espace Admin` est absent de l'en-tête. | [Rôles & contributions](#/roles-et-contributions) |

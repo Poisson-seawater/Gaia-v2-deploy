@@ -10,8 +10,8 @@ Cette page explique les permissions. Les circuits de publication sont détaillé
 |---|---|---|
 | **Visiteur** | Aucun compte requis | Explorer les cartes et lire les débats publics. |
 | **Utilisateur** | Création de compte et profil | Ouvrir un débat sur une donnée. Il peut écrire dans les débats qu'il a créés ou auxquels il a été invité. |
-| **Représentant** *(responsable de fractale)* | Nommé par l'admin ou par le représentant au-dessus | Exporter/importer le CSV et publier des overwrites sur ses territoires gérés et suivis ; décider des débats de son périmètre ; renommer ses territoires gérés. |
-| **Admin Gaïa** | Promotion manuelle en base | Nomme les représentants, rejette les overwrites, modère les débats, gère les seuils et limites mondiaux, pilote le redécoupage territorial. |
+| **Représentant** *(responsable de fractale)* | Nommé par l'admin ou par le représentant au-dessus | Envoyer son rapport annuel (CSV) et publier des overwrites sur ses territoires gérés et suivis ; décider des débats de son périmètre ; renommer ses territoires gérés ; écrire aux représentants sous lui ; retirer un représentant sous lui. |
+| **Admin Gaïa** | Promotion manuelle en base | Seul à utiliser l'onglet **Contribuer** (import CSV direct) ; nomme les représentants, rejette les overwrites, modère les débats, gère les seuils et limites mondiaux, pilote le redécoupage territorial. |
 
 ## Le périmètre d'un représentant : fractale exacte, plus les territoires suivis
 
@@ -42,24 +42,29 @@ Un représentant peut renommer chacun de ses territoires gérés (Espace Représ
 « Territoires gérés et suivis »). Le nouveau nom s'affiche pour tous, partout ; « Revenir au nom
 officiel » l'annule.
 
-Dans l'onglet **Contribuer**, l'export et l'import CSV ne couvrent que les fractales exactes du
-représentant. Dans **Explorer**, le bouton de modification directe suit la même règle pour un
-représentant. Un admin peut publier un overwrite direct sur tout territoire, mais n'a ni l'export ni
-l'import CSV sans attribution exacte de représentant.
+Le **rapport annuel** (Espace Représentant) couvre les territoires gérés et suivis du représentant.
+Dans **Explorer**, le bouton de modification directe suit la même règle. Un admin peut publier un
+overwrite direct sur tout territoire, et l'onglet **Contribuer** (import CSV direct) lui est réservé.
 
 > [!note] L'**héritage** existe encore, mais seulement en **lecture** pour les seuils vitaux et les
 > limites : un descendant sans valeur propre utilise celle du parent le plus proche qui en a une. Cela
 > ne donne aucun droit d'édition — voir [KGI & Indicateurs](#/kgi-et-indicateurs).
 
-## Import / export CSV et modifications en direct
+## Rapport annuel et modifications en direct
 
 Un représentant publie de deux façons, détaillées dans [Contribution](#/contribution) :
 
-- **Import CSV** : exporte un fichier large pour ses fractales exactes, l'édite hors-ligne avec une
-  source, une URL et une justification par cellule changée, puis le réimporte. La publication est
-  atomique — tout ou rien.
+- **Rapport annuel** (onglet « Rapport annuel ») : exporte un fichier, l'édite hors-ligne, puis
+  l'envoie pendant la fenêtre d'envoi (1er novembre – 25 décembre, heure de Paris). Seul le dernier
+  envoi compte ; il est publié le 26 décembre. Le représentant du dessus lit les envois de ses
+  sous-représentants.
 - **Overwrite** : corrige une seule valeur depuis la fiche du territoire dans **Explorer**, avec effet
   immédiat.
+
+L'onglet **Dernières modifications** liste les overwrites du périmètre, avec un bouton « Voir vital et
+limite » qui ouvre l'onglet Vitals et Limites sur le bon territoire et la bonne empreinte. Les
+modifications de plus de 2 ans sont effacées automatiquement, sauf la dernière valeur de chaque case
+(territoire × indicateur × année), qui reste en vigueur.
 
 Il n'existe plus de file de validation admin pour les contributions : l'admin ne relit plus les valeurs
 avant publication. Il conserve un contrôle *a posteriori* sur les overwrites (il peut les rejeter) et
@@ -103,7 +108,19 @@ la nouvelle valeur.
 4. Une chaîne qui n'atteint pas un quartier est permise, mais signalée à l'admin dans
    « Représentants sans quartier » : chaîne arrêtée en route, ou aucun quartier sous le territoire.
 5. Un retrait se fait du **bas vers le haut** ; « Retirer » côté représentant enlève toute la chaîne
-   de la personne.
+   de la personne. Il passe par un formulaire : **territoire qui décide** (obligatoire, un territoire
+   au-dessus de la personne et dans la zone de celui qui retire), **date de la décision du collège**
+   (aujourd'hui par défaut, jamais dans le futur) et **motif** facultatif. La décision est enregistrée
+   (lisible par l'admin, l'auteur du retrait et la personne retirée).
+6. La personne retirée est prévenue : un bandeau s'affiche à sa prochaine connexion (collège, date,
+   motif), et la messagerie de celui qui retire s'ouvre avec un e-mail prêt à envoyer.
+
+## Écrire aux représentants de sa zone
+
+Dans « Territoires gérés et suivis », un représentant coche des territoires sous lui. Cocher un
+territoire coche tout son sous-arbre ; on peut ensuite décocher une branche. Le bouton ouvre la
+messagerie avec, en copie cachée, les adresses de tous les représentants des territoires cochés. Un
+représentant voit donc les adresses des représentants placés sous lui — et seulement eux.
 
 Les imports CSV et overwrites déjà publiés restent dans l'historique après une révocation.
 

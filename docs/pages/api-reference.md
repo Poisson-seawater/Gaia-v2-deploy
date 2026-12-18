@@ -184,7 +184,10 @@ Composants principaux (plus les dossiers `app/`, `explorer/`, `ui/`). Les vues s
 | `ThreeDChart` | 3 empreintes : vue 3D SVG |
 | `TerritoryBadge` | Rond numéroté couleur carte d'un sous-territoire (1D, 2D, 3D) |
 | `TreemapChart` | Treemap D3-Hierarchy — **non monté** dans l'app |
-| `ContributionPanel` | Export/import CSV représentant (responsable) |
+| `ContributionPanel` | Export/import CSV direct (admin seulement depuis spec 040) |
+| `AnnualReportPanel` | Onglet « Rapport annuel » du représentant (calendrier, export, envoi, sous-territoires) |
+| `DelegationManager` | Nomination et retrait (formulaire de décision, spec 049) côté représentant |
+| `RevocationNoticeBanner` | Bandeau affiché à la personne retirée (spec 049) |
 | `RepresentativePanel` | Overwrites + seuils vitaux (responsable) |
 | `AdminPanel` | Limites mondiales, modération débats, annuaire des représentants — plus de revue de contributions |
 | `GlobalLimitsManager` | UI admin des limites mondiales |

@@ -2,6 +2,16 @@
 
 Chaque entree note ce qui a ete integre a la documentation. Le plus recent reste en haut.
 
+## 2026-12-18 — Espace Représentant (specs 040, 047, 048, 049), en ligne
+
+- [Rôles & contributions](#/roles-et-contributions) : Contribuer réservé à l'admin ; rapport annuel ;
+  « Dernières modifications » + purge 2 ans ; formulaire de retrait + bandeau + e-mail ; écrire aux
+  représentants de sa zone.
+- [Contribution](#/contribution) : nouvelle section « Rapport annuel » (calendrier 15 oct. – 30 déc.,
+  envois jusqu'au 25, publication le 26).
+- [Carte de l'app](#/carte-de-l-app) : onglets Représentant à jour ; Contribuer passé en admin.
+- [Accueil](#/), [Utilisateur](#/user), [API](#/api-reference) : mentions alignées.
+
 ## 2026-07-08 — commit `c8b6cd0` → `1d5412a`
 
 Feature 019 : import/export CSV representant, avec source/URL/justification par cellule editable, et

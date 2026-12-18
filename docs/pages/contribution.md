@@ -8,15 +8,31 @@ Le mécanisme disponible dépend du rôle de la personne connectée.
 
 | Mécanisme | Qui peut l'utiliser ? | Effet sur la donnée | Contrôle |
 |---|---|---|---|
-| **Import / export CSV** | Représentant (responsable d'une fractale exacte) | Publie plusieurs cellules d'un coup, dès validation du fichier | Validation stricte à l'import, aucune relecture admin ensuite |
+| **Rapport annuel** | Représentant, sur ses territoires gérés et suivis | Publie le dernier envoi le 26 décembre | Fenêtre d'envoi 1er nov. – 25 déc. contrôlée par le serveur |
+| **Import / export CSV direct** | Admin seulement (onglet Contribuer) | Publie plusieurs cellules d'un coup, dès validation du fichier | Validation stricte à l'import |
 | **Modification en direct** (*overwrite*) | Représentant sur son périmètre, ou admin | Remplace immédiatement la valeur affichée pour une cellule | Rejet possible après publication par un admin |
 | **Débat sur une donnée** | Tout utilisateur connecté avec un profil | Aucun changement automatique | Signalement et modération après publication |
 
 Un visiteur sans compte peut consulter les données et les débats publics. Il ne peut pas publier.
 
-> [!note] L'onglet **Contribuer** n'est visible que pour les représentants (comptes avec au moins une
-> fractale attribuée dans `fractal_responsibilities`). Un admin qui n'est pas lui-même représentant
-> d'une fractale ne peut ni l'exporter ni l'importer.
+> [!note] Depuis décembre 2026, l'onglet **Contribuer** est réservé à l'admin. Les représentants
+> passent par l'onglet **Rapport annuel** de leur Espace Représentant (voir section 0).
+
+## 0. Rapport annuel (représentant)
+
+Calendrier, heure de Paris :
+
+| Période | Ce qui est possible |
+|---|---|
+| 15 – 31 octobre | Consulter et exporter son fichier |
+| 1er novembre – 25 décembre | Exporter, importer, **envoyer** ; chaque envoi remplace le précédent |
+| 26 décembre 00:00 | Publication du dernier envoi de chaque représentant |
+| 26 – 30 décembre | Lecture seule |
+| Reste de l'année | Onglet fermé |
+
+Le fichier reprend le format CSV décrit ci-dessous (sans colonnes vital/limite, gérées dans l'onglet
+Vitals et Limites). Un envoi hors fenêtre est refusé par la base, pas seulement par l'écran. Tant qu'il
+n'est pas publié, un envoi n'est lisible que par son auteur, le représentant du dessus et l'admin.
 
 ## Prérequis
 
@@ -24,7 +40,7 @@ Il faut d'abord créer un compte et compléter son profil public. Le profil peut
 
 La saisie de données reste réservée aux représentants et aux admins. Un admin nomme les représentants et définit leur périmètre dans la [Hiérarchie fractale](#/hierarchie-fractale).
 
-## 1. Import / export CSV (représentant)
+## 1. Import / export CSV (format, et import direct admin)
 
 C'est le mécanisme principal pour publier plusieurs valeurs à la fois. Un représentant qui gère plusieurs fractales n'édite pas cellule par cellule dans l'app : il exporte un tableau, le corrige hors-ligne, puis le réimporte en une seule publication.
 

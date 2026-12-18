@@ -16,7 +16,7 @@ Un même territoire se regarde sous plusieurs angles : 3 unités (Gaïa, énergi
 
 ## 3. Contribuer
 
-Avec un compte, tu ne fais plus que regarder. Tu ouvres un débat public sur une donnée. Si tu es nommé représentant d'une fractale, l'onglet Contribuer permet d'exporter un CSV complet, de le relire hors ligne, puis de réimporter les cellules modifiées pour tes fractales exactes. Chaque valeur modifiée porte sa propre source, URL et justification dans le fichier.
+Avec un compte, tu ne fais plus que regarder. Tu ouvres un débat public sur une donnée. Si tu es nommé représentant d'une fractale, l'onglet Rapport annuel de ton Espace Représentant permet d'exporter un CSV, de le relire hors ligne, puis de l'envoyer entre le 1er novembre et le 25 décembre. Chaque valeur modifiée porte sa propre source, URL et justification dans le fichier.
 
 → [Contribuer](#/contribution)
 

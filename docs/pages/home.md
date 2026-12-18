@@ -17,7 +17,7 @@ Gaïa est une carte de la consommation de ressources. Elle aide à comprendre le
 **Selon ton rôle :**
 
 - 👤 **Tu es un utilisateur normal ?** Explore la carte, ouvre un débat sur une donnée qui te semble fausse. Commence par [Découvrir](#/new-user), puis [Contribuer](#/contribution).
-- 🛡️ **Tu es représentant d'une fractale ?** Tu décides des débats de ta zone, tu peux corriger une valeur directement, et importer un CSV complet pour publier plusieurs cellules d'un coup. Commence par [Rôles & contributions](#/roles-et-contributions).
+- 🛡️ **Tu es représentant d'une fractale ?** Tu décides des débats de ta zone, tu peux corriger une valeur directement, et envoyer ton rapport annuel (CSV) chaque novembre-décembre. Commence par [Rôles & contributions](#/roles-et-contributions).
 - 🔑 **Tu es admin ?** Tu nommes les représentants, gères les seuils et limites mondiaux, et modères les débats — sans file de validation des contributions. Commence par [Rôles & contributions](#/roles-et-contributions), puis la section Admin de la [Carte de l'app](#/carte-de-l-app).
 
 ## Comment ce site est organisé
