@@ -39,7 +39,7 @@ les valeurs déjà saisies restent en vigueur. La liste est calculée, jamais en
 ### Renommer un territoire
 
 Un représentant peut renommer chacun de ses territoires gérés (Espace Représentant, onglet
-« Territoires gérés et suivis »). Le nouveau nom s'affiche pour tous, partout ; « Revenir au nom
+« Mes territoires », fiche du territoire). Le nouveau nom s'affiche pour tous, partout ; « Revenir au nom
 officiel » l'annule.
 
 Le **rapport annuel** (Espace Représentant) couvre les territoires gérés et suivis du représentant.
@@ -100,7 +100,8 @@ la nouvelle valeur.
 ## Nomination des représentants
 
 1. Un représentant nomme une personne sans territoire sur **n'importe quel territoire libre sous lui**
-   (Espace Représentant, onglet « Attribuer un sous-territoire »), en descendant niveau par niveau.
+   (Espace Représentant, onglet « Mes territoires » : ouvrir la fiche d'un territoire suivi, puis
+   « Nommer un représentant »).
    L'admin fait de même depuis **Espace Admin › Constructeur de chaîne**, à partir de la planète.
 2. Ce territoire devient le **sommet** de la chaîne de la personne nommée.
 3. La personne nommée **descend elle-même** sa chaîne, un sous-territoire direct à la fois, jusqu'à un
@@ -115,9 +116,26 @@ la nouvelle valeur.
 6. La personne retirée est prévenue : un bandeau s'affiche à sa prochaine connexion (collège, date,
    motif), et la messagerie de celui qui retire s'ouvre avec un e-mail prêt à envoyer.
 
+## Page « Mes territoires »
+
+**Comparaison temporaire** : un interrupteur « Ancienne vue / Nouvelle vue » dans l'en-tête de l'Espace
+Représentant (ancienne par défaut ; lien direct `?vue=nouvelle` ou `?vue=ancienne`, choix retenu dans le
+navigateur). L'ancienne vue garde les onglets « Territoires gérés et suivis » et « Attribuer un
+sous-territoire ». Les deux vues font la même chose.
+
+Dans la nouvelle vue, une seule page réunit les territoires gérés, suivis et ceux tenus par d'autres en dessous :
+
+- **En haut** : les représentants que l'on a nommés soi-même (les « directs »), avec le nombre de
+  représentants sous chacun et les chaînes incomplètes. Les autres, nommés plus bas, n'y figurent pas.
+- **À gauche** : un seul arbre, qui part des territoires gérés, et une seule recherche (territoire ou
+  nom de personne de sa zone), qui affiche une liste de résultats.
+- **À droite** : la fiche du territoire cliqué, avec ses actions : renommer et vitals et limites
+  (géré), nommer un représentant et vitals et limites (suivi), retirer (tenu par un autre, n'importe
+  où dans sa zone).
+
 ## Écrire aux représentants de sa zone
 
-Dans « Territoires gérés et suivis », un représentant coche des territoires sous lui. Cocher un
+Dans « Mes territoires », un représentant coche des territoires sous lui. Cocher un
 territoire coche tout son sous-arbre ; on peut ensuite décocher une branche. Le bouton ouvre la
 messagerie avec, en copie cachée, les adresses de tous les représentants des territoires cochés. Un
 représentant voit donc les adresses des représentants placés sous lui — et seulement eux.
