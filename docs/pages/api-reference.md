@@ -48,7 +48,7 @@ Hub des types de domaine côté front :
 - **Contributions** : `CONTRIBUTION_METRICS`, `GaiaContribution`, `GaiaContributionDraft`,
   `CONTRIBUTION_STATUSES`, `getMetricsForCategory`, `getContributionMetric`
 - **Overwrites** : `GaiaOverwrite`, `GaiaOverwriteDraft`
-- **Débats** : `GaiaDebate`, `GaiaMessage`, `GaiaProof`, `GaiaDebateDraft`,
+- **Débats** : `GaiaDebate`, `GaiaMessage`, `GaiaProof`, `GaiaDebateDraft`, `DEBATE_MOTIFS`, `DEBATE_TAGS`,
   `DEBATE_LIFECYCLE_STATUSES`, `DEBATE_MODERATION_STATUSES`
 - **Preuves** : `PROOF_MAX_FILES` (5), `PROOF_MAX_SIZE_BYTES` (10 Mo),
   `PROOF_ALLOWED_EXTENSIONS` (pdf/png/jpg/jpeg/webp/csv/xlsx), `getProofMimeType`, `validateProofFile`
@@ -159,7 +159,7 @@ vit dans `src/hooks/gaiaContributions/`, par owner de domaine :
   `src/utils/contributionCsv.ts`), `submitOverwrite` (+ rejet admin). Plus de `submitContribution` /
   `reviewContribution` : la file de validation admin a été retirée (spec 019).
 - **Débats** : `useDebateFlow` — `createDebate`, `sendDebateMessage`, `flagDebate`, `rejectDebate`,
-  `adminNullifyDebate`, `representativeDecideDebate`, `submitDebateCreatorFeedback`,
+  `adminNullifyDebate`, `representativeDecideDebate`, `representativeAnswerDebate`, `submitDebateCreatorFeedback`,
   `addDebateParticipant`, `loadDebates`, `loadDebateThread`, `getProofUrl`, `clearActiveDebate` ;
   état `debates`, `activeDebate`, `activeMessages`, `activeProofs`, `activeCanWrite`,
   `adminDebateEscalations`.
@@ -199,7 +199,7 @@ Composants principaux (plus les dossiers `app/`, `explorer/`, `ui/`). Les vues s
 | `DebateList` | Index public des débats |
 | `DebateChannel` | Fil d'un débat (messages, preuves, résolution) |
 | `DebateCreateForm` | Création de débat + upload de preuves |
-| `DebateStatusCard` | Carte d'état du débat sur la donnée sélectionnée |
+| `DebateStatusCard` | Encarts débats en cours / nouveau / résolus du territoire et du besoin sélectionnés |
 | `AccountPanel` | Authentification / profil |
 | `AuthForm` | Formulaire d'authentification partagé |
 | `TerritoryCascadePicker` | Choix d'un territoire niveau par niveau (nomination, constructeur de chaîne) |

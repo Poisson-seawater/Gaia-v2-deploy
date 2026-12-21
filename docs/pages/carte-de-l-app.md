@@ -19,7 +19,7 @@ aussi comme un test : « connecté en responsable, cette action admin doit reste
 | Vue 2D — Carte d'isocourbes | 2 empreintes choisies : carte d'isocourbes, pour les 3 paires (Gaïa + Énergie, Énergie + Carbone, Gaïa + Carbone). | Remplir `Empreinte 2` : les isocourbes et un point par sous-territoire s'affichent. | [Visualisations](#/visualisations) |
 | Vue 3D | 3 empreintes choisies : vue 3D en SVG. | Remplir `Empreinte 3` : la vue 3D se dessine. | [Visualisations](#/visualisations) |
 | Filtres Empreintes / Catégorie / Années | Change la donnée lue sans changer de territoire. Les années disponibles s'étendent dynamiquement si des imports représentant en ont publié de nouvelles. Carbone × Mobilité est bloqué (message à la place du graphe). | Cliquer une catégorie (`aria-pressed=true`), changer `Année de référence` ou `Année trajectoire passée ou future` : le graphe et la carte se mettent à jour. | [Règles & variables](#/regles-et-variables) |
-| Ouvrir un débat sur une donnée | Lance la contestation publique d'une valeur affichée. | Depuis une fiche territoire, cliquer `Commenter / ouvrir un débat` : le formulaire s'ouvre pré-rempli. | [Contribution](#/contribution) |
+| Débats du territoire et du besoin | Montre les débats en cours, ouvre un nouveau débat, liste les débats résolus. | Sélectionner un territoire : à droite de la carte, sous le Mot du Collège, les encarts `Débat(s) en cours`, `Nouveau débat`, `Débat(s) résolu(s)` s'affichent ; changer de besoin change la liste. | [Contribution](#/contribution) |
 | Modifier en direct *(responsable/admin)* | Publie immédiatement une nouvelle valeur (overwrite) sur une fractale exacte du représentant. | Connecté en responsable, ouvrir une de ses fractales exactes : le bouton `Modifier en direct (Overwrite)` est visible et ouvre le formulaire. | [Contribution](#/contribution) |
 | Modifier en direct refusé hors périmètre *(responsable)* | Bloque l'overwrite sur une fractale non attribuée, même descendante d'une fractale tenue. | Connecté en responsable, ouvrir une fractale non attribuée : le bouton `Modifier en direct` reste absent ou refuse la publication. | [Rôles & contributions](#/roles-et-contributions) |
 
@@ -52,12 +52,12 @@ de validation admin.
 | Fonction | Ce qu'elle doit faire | Pour vérifier | Détail |
 |---|---|---|---|
 | Liste des débats | Index public de tous les débats ouverts. | Cliquer l'onglet `Débats` : le titre `Débats` liste les fils existants. | [Contribution](#/contribution) |
-| Créer un débat | Ouvre un nouveau fil sur une donnée contestée, avec preuves. | Depuis la liste, cliquer `Ouvrir un débat` : le formulaire (titre, description, preuves) s'affiche. | [Contribution](#/contribution) |
+| Créer un débat | Ouvre un fil sur un territoire et un besoin : motif, cases KPI, objet facultatif, message, preuves. | Cliquer `Ouvrir un débat` : choisir le motif KPI fait apparaître les cases Carbone / Énergie / Gaïa / Vital / Limite (au moins une). | [Contribution](#/contribution) |
 | Écrire un message | Ajoute un message au fil d'un débat. | Ouvrir un débat où l'on a le droit d'écrire : le champ `Votre message…` est actif. | [Contribution](#/contribution) |
 | Joindre une preuve | Attache un fichier (PDF, image, CSV, XLSX) au débat. | Créer un débat en ajoutant un fichier : le fichier apparaît dans la liste de preuves. | [Contribution](#/contribution) |
 | Signaler / rejeter un débat *(admin)* | Marque un débat comme problématique, ou le rejette. | Connecté en admin, section `Débats signalés` : signaler un débat le fait apparaître dans la file de modération. | [Rôles & contributions](#/roles-et-contributions) |
 | Nullifier un débat *(admin)* | Clôt le débat en archive lecture seule, sans changer de valeur. | Depuis le débat, cliquer `Nullifier` : le fil passe en lecture seule. | [Rôles & contributions](#/roles-et-contributions) |
-| Décision Oui/Non *(responsable)* | Le représentant du territoire tranche la proposition du débat. | Connecté en responsable sur le bon périmètre, ouvrir le débat : les boutons `Oui` / `Non` sont visibles. | [Rôles & contributions](#/roles-et-contributions) |
+| Décision Oui/Non ou réponse *(responsable)* | Le représentant tranche un débat KPI (Oui / Non) ou clôt un débat Autre avec une réponse. | Connecté en responsable sur le bon périmètre : débat KPI → `Oui` / `Non` ; débat Autre → `Clore avec une réponse`. | [Rôles & contributions](#/roles-et-contributions) |
 | Escalade créateur *(admin)* | Le créateur insatisfait d'un `Non` demande un arbitrage admin. | Après un `Non`, demander une escalade : elle apparaît dans `Escalades créateur` côté admin. | [Rôles & contributions](#/roles-et-contributions) |
 
 ## Représentant *(responsable)*

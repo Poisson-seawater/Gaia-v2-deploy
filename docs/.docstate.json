@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at_commit": "026627a",
-  "generated_at": "2026-12-18",
+  "generated_at_commit": "50bf5aa",
+  "generated_at": "2026-12-21",
   "langue": "fr",
   "objectif": "Gaia est une carte de la consommation de ressources. Elle aide a comprendre les empreintes par territoire, a discuter les donnees, et a contribuer des corrections sans lire le code.",
   "pages": {

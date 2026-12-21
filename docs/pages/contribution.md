@@ -118,15 +118,17 @@ L'admin peut ensuite rejeter la modification depuis son espace. Dans ce cas, Ga�
 
 Un utilisateur normal ne peut pas modifier directement les mesures territoriales. Il peut toutefois contester une valeur ou proposer une correction dans un débat public.
 
-Depuis **Explorer**, il sélectionne une donnée puis clique sur **Commenter / ouvrir un débat**. Le formulaire accepte :
+Depuis **Explorer**, il sélectionne un territoire et un besoin (Logement, Mobilité, Alimentation, Achats). À droite de la carte, sous le Mot du Collège, trois encarts montrent **Débats en cours**, **Nouveau débat** et **Débats résolus** pour ce territoire et ce besoin. Changer d'année ou d'empreinte ne change pas la liste ; changer de besoin, si.
 
-- un titre ;
-- une description qui devient le premier message ;
-- une valeur alternative facultative ;
-- jusqu'à cinq preuves de 10 Mo chacune ;
-- les formats PDF, PNG, JPG, WEBP, CSV et XLSX.
+Le bouton **Ouvrir un débat** ouvre le formulaire :
 
-Un seul débat peut rester ouvert pour une même combinaison territoire, catégorie, métrique et année. Si un débat existe déjà, l'utilisateur rejoint le fil existant.
+- un **motif** : « Je propose des modifications sur certains KPI, et/ou leur Vital et Limite » ou « Autre » ;
+- pour le motif KPI, au moins une case parmi **Carbone**, **Énergie**, **Gaïa**, **Vital** et **Limite** ;
+- un **objet** facultatif — sans objet, la première phrase du message sert de titre ;
+- un message, qui devient le premier message du fil (préciser l'année concernée si besoin) ;
+- jusqu'à cinq fichiers de 10 Mo chacun, aux formats PDF, PNG, JPG, WEBP, CSV et XLSX.
+
+Chaque débat affiche ses cases cochées en étiquettes, puis son titre. Plusieurs débats peuvent être ouverts en même temps sur le même territoire et le même besoin. Les anciens débats, ouverts sur une donnée précise, gardent leurs étiquettes « empreinte · année ».
 
 Le débat est visible immédiatement. Il n'attend pas une validation préalable.
 
@@ -145,10 +147,12 @@ Les autres visiteurs peuvent lire le fil.
 
 Un admin peut nullifier le débat immédiatement. Le débat devient alors une archive en lecture seule, sans modification de valeur.
 
-Le représentant territorial tranche avec **Oui** ou **Non** :
+Pour un débat **KPI**, le représentant territorial tranche avec **Oui** ou **Non** :
 
-- **Oui** : la correction est acceptée. Gaïa renvoie le représentant vers Explorer, avec le territoire et la métrique sélectionnés, puis ouvre le formulaire d'overwrite pour publier la nouvelle valeur.
+- **Oui** : la correction est acceptée. Si une empreinte est cochée, Gaïa renvoie le représentant vers Explorer, avec le territoire et le besoin sélectionnés (et l'empreinte, si une seule est cochée), puis ouvre le formulaire d'overwrite ; l'année est celle choisie dans l'explorateur. Si seuls **Vital** et/ou **Limite** sont cochés, Gaïa ouvre l'onglet **Vitals et limites** de l'Espace Représentant sur ce territoire.
 - **Non** : la proposition est rejetée. Le débat est clos sans modification de valeur.
+
+Pour un débat **Autre**, le représentant écrit une réponse et clique **Clore avec une réponse** : la réponse s'ajoute au fil et le débat passe dans les débats résolus.
 
 Si le créateur n'est pas satisfait d'un rejet, il peut demander une escalade admin depuis le débat. Gaïa enregistre cette escalade et tente d'envoyer un email à l'admin.
 

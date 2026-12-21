@@ -205,14 +205,14 @@ sequenceDiagram
     participant SB as Supabase
     participant M as Admin / Representative
 
-    U->>DF: Open debate on (fractal, category, metric, year)
+    U->>DF: Open debate on (fractal, category) + motif, tags
     DF->>Hook: createDebate(draft) + upload proofs
     Hook->>Flow: delegate action
     Flow->>SB: INSERT debates + first message + debate_proofs
-    Note over SB: 1 open debate per data point (partial unique index). Visible immediately (a posteriori moderation)
+    Note over SB: Several open debates per territory + need. Visible immediately (a posteriori moderation)
     M->>Hook: flagDebate / adminNullifyDebate / representativeDecideDebate / rejectDebate
     Hook->>Flow: delegate action
-    Flow->>SB: rpc flag_debate / admin_nullify_debate / representative_decide_debate
+    Flow->>SB: rpc flag_debate / admin_nullify_debate / representative_decide_debate / representative_answer_debate
 ```
 
 **Scope rule (spec 019)**: fractal IDs are still prefix-nested for display/inheritance (`1.2.2`
@@ -339,7 +339,7 @@ varies by year.
   `debate_proofs`, `admin_debate_escalations`, `threshold_changes`. Storage bucket `proofs`
   (mime / 10 MB / max 5 files per debate).
 - **RPCs in use**: `can_write_in_debate`, `flag_debate`, `admin_nullify_debate`,
-  `representative_decide_debate`, `submit_debate_creator_feedback`, `submit_overwrite_from_debate`,
+  `representative_decide_debate`, `representative_answer_debate`, `submit_debate_creator_feedback`, `submit_overwrite_from_debate`,
   `admin_directory`, `set_global_limit`, `reset_global_limit`, `set_fractal_vital`, `reset_fractal_vital`.
 - **Migrations** are applied **manually** (SQL editor / CLI), in order, from `supabase/migrations/`
   (see `supabase/README.md`). They do **not** auto-deploy on merge. RPCs granted only to
@@ -394,7 +394,7 @@ pipeline to the display, making `fractalMap.ts` fractal-agnostic, fully data-dri
 | **Representative CSV import** | Wide-CSV export/edit/import batch, atomic publish, no admin review (spec 019) |
 | **Contribution** *(legacy)* | Old proposed-value-pending-admin-review record (`contributions` table); no longer created, still read for historical overlay |
 | **Overwrite** | Live single-cell correction, active immediately, admin can reject |
-| **Debate** | Text channel arguing a datapoint, with proofs and resolution |
+| **Debate** | Text channel on a territory + need (motif KPI with tags, or Autre), with proofs and resolution |
 | **Responsable** | User with ≥1 row in `fractal_responsibilities`, scoped to the **exact** fractal(s) held — no dotted-prefix inheritance for editing (spec 019) |
 | **L9** | Leaf-level territory ("Proches"), ~25 people |
 | **Synthetic feature** | A generated polygon when real boundaries are unavailable |
