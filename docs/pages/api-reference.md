@@ -186,8 +186,7 @@ Composants principaux (plus les dossiers `app/`, `explorer/`, `ui/`). Les vues s
 | `TreemapChart` | Treemap D3-Hierarchy — **non monté** dans l'app |
 | `ContributionPanel` | Export/import CSV direct (admin seulement depuis spec 040) |
 | `AnnualReportPanel` | Onglet « Rapport annuel » du représentant (calendrier, export, envoi, sous-territoires) |
-| `TerritoriesWorkspace` | Onglet « Mes territoires » (spec 052) : directs, arbre, recherche, fiche (nommer, retirer, renommer) |
-| `LegacyTerritoriesTab` / `DelegationManager` | Ancienne vue (spec 052 §5), gardée pour la comparaison, à supprimer après le choix |
+| `TerritoriesWorkspace` | Onglet « Mes territoires » (spec 052) : directs, arbre, recherche, fiche (nommer, retirer, prolonger la chaîne d'un représentant sous soi, renommer) |
 | `RevokeRepresentativeDialog` | Formulaire de retrait (décision du collège, spec 049) |
 | `RevocationNoticeBanner` | Bandeau affiché à la personne retirée (spec 049) |
 | `RepresentativePanel` | Overwrites + seuils vitaux (responsable) |

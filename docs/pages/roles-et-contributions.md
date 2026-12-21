@@ -105,7 +105,9 @@ la nouvelle valeur.
    L'admin fait de même depuis **Espace Admin › Constructeur de chaîne**, à partir de la planète.
 2. Ce territoire devient le **sommet** de la chaîne de la personne nommée.
 3. La personne nommée **descend elle-même** sa chaîne, un sous-territoire direct à la fois, jusqu'à un
-   quartier (niveau 8). Un encadré « Votre chaîne s'arrête à … » le lui rappelle.
+   quartier (niveau 8). Un encadré « Votre chaîne s'arrête à … » le lui rappelle. Tout représentant
+   au-dessus d'elle peut aussi la prolonger, depuis la fiche du territoire : bloc « Prolonger sa chaîne »
+   sous « Retirer ». Le territoire ajouté appartient à la personne nommée.
 4. Une chaîne qui n'atteint pas un quartier est permise, mais signalée à l'admin dans
    « Représentants sans quartier » : chaîne arrêtée en route, ou aucun quartier sous le territoire.
 5. Un retrait se fait du **bas vers le haut** ; « Retirer » côté représentant enlève toute la chaîne
@@ -118,12 +120,7 @@ la nouvelle valeur.
 
 ## Page « Mes territoires »
 
-**Comparaison temporaire** : un interrupteur « Ancienne vue / Nouvelle vue » dans l'en-tête de l'Espace
-Représentant (ancienne par défaut ; lien direct `?vue=nouvelle` ou `?vue=ancienne`, choix retenu dans le
-navigateur). L'ancienne vue garde les onglets « Territoires gérés et suivis » et « Attribuer un
-sous-territoire ». Les deux vues font la même chose.
-
-Dans la nouvelle vue, une seule page réunit les territoires gérés, suivis et ceux tenus par d'autres en dessous :
+Une seule page réunit les territoires gérés, suivis et ceux tenus par d'autres en dessous :
 
 - **En haut** : les représentants que l'on a nommés soi-même (les « directs »), avec le nombre de
   représentants sous chacun et les chaînes incomplètes. Les autres, nommés plus bas, n'y figurent pas.
