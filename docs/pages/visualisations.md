@@ -40,12 +40,13 @@ message remplace le graphe.
 proportionnelle à sa population** (2050 aux niveaux monde et Europe). Une colonne ne descend jamais sous
 1/5 de la plus large de son groupe (règle 1:5 du découpage) : sous l'Europe, les petits territoires
 (Corse, Malte, petits cantons, départements, communes) sont donc élargis. L'axe vertical est en **multiples du vital du territoire étudié** (1 = vital, valeur réelle
-rappelée dans le titre de l'axe) ; c'est une flèche de la couleur de l'empreinte, placée entre le territoire
+rappelée dans le titre de l'axe ; en Gaïa, logement et mobilité affichent le vital physique, ex.
+« 1 = 15 m²/p ») ; c'est une flèche de la couleur de l'empreinte, placée entre le territoire
 étudié et ses sous-territoires. Les chiffres au-dessus des points sont dans cette unité ; la valeur réelle
 du territoire sélectionné est dans le bloc Instructions. La valeur d'empreinte est positionnée par rapport
 au seuil vital et à la limite (traits).
-Chaque sous-territoire porte en haut un rond numéroté de la couleur qu'il a sur la carte, son nom
-en bas (cliquable). La trajectoire relie l'année de référence à l'année trajectoire.
+Chaque sous-territoire porte en haut un rond numéroté de la couleur qu'il a sur la carte, et en bas
+son nom en texte simple (cliquable). La trajectoire relie l'année de référence à l'année trajectoire.
 
 ## 2D — Carte d'isocourbes
 
@@ -62,18 +63,27 @@ ordonnée. **Les trois paires sont construites** :
 - Toutes les valeurs sont divisées par leur propre seuil vital : **vital = 1** sur chaque axe, et
   chaque isocourbe suit `Y = A / X`. Les maths vivent dans `src/utils/isocurve2d.ts`.
 - Isocourbe vitale en bleu, isocourbe limite en rouge, paliers intermédiaires en pointillés de la
-  couleur de l'empreinte des isocourbes. La zone cible (entre vital et limite) est teintée.
+  couleur de l'empreinte des isocourbes. La zone cible (entre vital et limite) est teintée. Le bout
+  des courbes porte « V = 1 » et « L = k » ; l'axe vertical nomme ses traits « Vital = 1 » et
+  « Limite = k ». La valeur réelle (MWh, t CO2…) s'affiche au survol de ces libellés.
 - Descendre = sobriété (moins de `Y`) ; aller à gauche = efficacité (moins de `A` par unité de `Y`).
-- Un point par sous-territoire, rond numéroté de sa couleur carte, surface ∝ population ; la flèche,
+- Le territoire étudié est un **losange doré** de taille fixe. Un point par sous-territoire, rond de
+  sa couleur carte, surface ∝ population (échelle calculée sur les sous-territoires seuls) ; la flèche,
   de la couleur de l'empreinte des isocourbes (marron pour l'énergie, gris pour le carbone), mène à
   l'année trajectoire. Un territoire à intensité extrême sort du cadre et est signalé sous le
-  titre (« N territoire(s) hors cadre »).
+  titre (« N territoire(s) hors cadre »). L'info-bulle donne les deux empreintes par année et la
+  population actuelle (2 chiffres significatifs ; le rond, lui, suit la prévision 2050).
 
 ## 3D
 
-Trois empreintes : hauteur = Carbone, largeur = Énergie, profondeur = Gaïa (surface). Même rond
+Un prisme par territoire, chaque empreinte en multiples de son vital : **hauteur = Gaïa**, **surface
+avant = Énergie**, **volume = Carbone**. Donc largeur = Énergie / Gaïa (performance) et profondeur =
+Carbone / Énergie (intensité carbone). Le territoire médian fait 40 px de large et de profond ; les
+écarts extrêmes sont plafonnés (4 à 80 px), le volume n'est alors plus exact pour ce territoire.
+Plus aucune boîte de limite en pointillés. Le nom est sous le prisme, en texte simple. Même rond
 numéroté couleur carte que la 1D et la 2D. La **surface du rond** suit la population du territoire, avec le même plafond 1:5 que la
-1D (un rond n'est jamais moins de 5 fois plus petit en surface que le plus grand du groupe).
+1D (un rond n'est jamais moins de 5 fois plus petit en surface que le plus grand du groupe). L'info-bulle donne la population
+actuelle, comme en 2D.
 
 ## Palette de couleurs
 
