@@ -12,7 +12,7 @@ aussi comme un test : « connecté en responsable, cette action admin doit reste
 | Fonction | Ce qu'elle doit faire | Pour vérifier | Détail |
 |---|---|---|---|
 | Carte de repérage | Petite carte choroplèthe au-dessus du graphe : montre le niveau affiché et le territoire sélectionné. Elle ne pilote rien. | Ouvrir l'app : le titre `Visualisation Empreinte Gaïa`, la petite carte et le graphe apparaissent. | [Visualisations](#/visualisations) |
-| Sélection d'un territoire | Un clic sur un sous-territoire dans le graphe le sélectionne et remplit sa fiche. | Cliquer un bloc 1D : la fiche de détail se remplit dans le panneau Instructions, sous le graphe. | [Hiérarchie fractale](#/hierarchie-fractale) |
+| Sélection d'un territoire | Un clic sur un sous-territoire dans le graphe le sélectionne et remplit sa fiche. | Cliquer un bloc 1D : la fiche de détail se remplit dans le bloc « Comprendre », sous le graphe. | [Hiérarchie fractale](#/hierarchie-fractale) |
 | Descente fractale | Un double-clic dans le graphe entre dans le sous-territoire et affiche ses enfants. | Double-cliquer un bloc 1D : le libellé `Niveau cartographique` change et un bouton `Retour` apparaît. | [Hiérarchie fractale](#/hierarchie-fractale) |
 | Retour | Remonte d'un niveau. `Réinitialiser la vue` revient à la racine. | Après une descente, cliquer `Retour` : le niveau précédent revient. | [Hiérarchie fractale](#/hierarchie-fractale) |
 | Vue 1D — Benchmark | 1 empreinte choisie : un bloc par sous-territoire, tous de même largeur, avec traits vital / limite. | Ouvrir l'app (une seule empreinte par défaut) : un bloc par sous-territoire, rond numéroté en haut, nom en bas. | [Visualisations](#/visualisations) |

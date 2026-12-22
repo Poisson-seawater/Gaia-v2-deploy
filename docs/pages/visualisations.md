@@ -43,7 +43,7 @@ proportionnelle à sa population** (2050 aux niveaux monde et Europe). Une colon
 rappelée dans le titre de l'axe ; en Gaïa, logement et mobilité affichent le vital physique, ex.
 « 1 = 15 m²/p ») ; c'est une flèche de la couleur de l'empreinte, placée entre le territoire
 étudié et ses sous-territoires. Les chiffres au-dessus des points sont dans cette unité ; la valeur réelle
-du territoire sélectionné est dans le bloc Instructions. La valeur d'empreinte est positionnée par rapport
+du territoire sélectionné est dans le bloc « Comprendre ». La valeur d'empreinte est positionnée par rapport
 au seuil vital et à la limite (traits).
 Chaque sous-territoire porte en haut un rond numéroté de la couleur qu'il a sur la carte, et en bas
 son nom en texte simple (cliquable). La trajectoire relie l'année de référence à l'année trajectoire.
